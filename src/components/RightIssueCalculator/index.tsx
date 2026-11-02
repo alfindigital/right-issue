@@ -214,6 +214,8 @@ const RightIssueCalculator: React.FC = () => {
   const [recommendationText, setRecommendationText] = useState('');
   const [isCalculated, setIsCalculated] = useState(false);
   const [isCalculating, setIsCalculating] = useState(false);
+  // true bila hasil terakhir dihitung tanpa data kepemilikan: hanya TERP yang bermakna.
+  const [terpOnly, setTerpOnly] = useState(false);
 
   const [numericValues, setNumericValues] = useState({
     newSharesCount: 0,
@@ -275,7 +277,11 @@ const RightIssueCalculator: React.FC = () => {
   }, [hasWarrant, warrantRatioOld, warrantRatioNew, t]);
 
   const isWarrantRatioValid = !hasWarrant || (warrantRatioOld && warrantRatioNew && !warrantRatioError);
-  const isCalculateEnabled = !!(ratioOld && ratioNew && rightPrice && cumDatePrice && !ratioError && isWarrantRatioValid && (noOwnership ? hmetdLots : (currentLots && currentAvgPrice)));
+  // Kepemilikan opsional: TERP cukup dari harga cum, rasio, dan harga tebus.
+  // Data kepemilikan diisi lengkap (lot + avg) atau dikosongkan sama sekali (mode TERP saja).
+  const ownershipFilled = !!(currentLots && currentAvgPrice);
+  const ownershipEmpty = !currentLots && !currentAvgPrice;
+  const isCalculateEnabled = !!(ratioOld && ratioNew && rightPrice && cumDatePrice && !ratioError && isWarrantRatioValid && (noOwnership ? hmetdLots : (ownershipFilled || ownershipEmpty)));
 
   useEffect(() => {
     const lots = parseInt(currentLots) || 0;
@@ -297,6 +303,24 @@ const RightIssueCalculator: React.FC = () => {
 
     if (rOld === 0 || rNew === 0) return;
 
+    // Show skeleton loading briefly before revealing results (respects reduced motion)
+    const reveal = () => {
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const skeletonDelay = prefersReducedMotion ? 0 : 350;
+      if (skeletonDelay === 0) {
+        setIsCalculated(true);
+      } else {
+        setIsCalculating(true);
+        setIsCalculated(false);
+        setTimeout(() => {
+          setIsCalculated(true);
+          setIsCalculating(false);
+        }, skeletonDelay);
+      }
+    };
+
     // Satu sumber kebenaran: semua rumus dari src/lib/riMath.ts (ter-unit-test).
     const ri = calcRightIssue({
       ratioOld: rOld,
@@ -309,6 +333,22 @@ const RightIssueCalculator: React.FC = () => {
       hmetdLots: parseInt(hmetdLots) || 0,
       hmetdPrice: parseInt(hmetdPrice) || 0,
     });
+
+    // Mode TERP saja: kepemilikan kosong. Jatah RI, avg baru, dan rekomendasi butuh data
+    // kepemilikan, jadi tidak ditampilkan (bukan diisi Rp 0 yang menyesatkan).
+    if (!noOwnership && !(currentLots && currentAvgPrice)) {
+      setTerpOnly(true);
+      setNewLotsCount('0'); setNewAvgPrice(formatCurrency(riPrice)); setNewTotalValue('Rp 0');
+      setFinalLots('0'); setFinalAvgPrice('Rp 0'); setFinalTotalValue('Rp 0');
+      setTheoreticalPrice(formatCurrency(ri.terp));
+      setNumericValues({ newSharesCount: 0, totalShares: 0, totalModal: 0, avgBaru: 0, terp: ri.terp });
+      setWarrantCount('0');
+      setRecommendation(null); setRecommendationText('');
+      reveal();
+      track('calculate_clicked', { hasWarrant, noOwnership, terpOnly: true, hasStockCode: !!stockCode });
+      return;
+    }
+    setTerpOnly(false);
 
     const { newShares, newLots, isWholeLot, totalShares, totalValue } = ri;
     setNewLotsCount(isWholeLot ? formatNumber(newLots) : newLots.toFixed(2).replace('.', ','));
@@ -378,21 +418,7 @@ const RightIssueCalculator: React.FC = () => {
       haptic(15);
     }
 
-    // Show skeleton loading briefly before revealing results (respects reduced motion)
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const skeletonDelay = prefersReducedMotion ? 0 : 350;
-    if (skeletonDelay === 0) {
-      setIsCalculated(true);
-    } else {
-      setIsCalculating(true);
-      setIsCalculated(false);
-      setTimeout(() => {
-        setIsCalculated(true);
-        setIsCalculating(false);
-      }, skeletonDelay);
-    }
+    reveal();
 
     addToHistory({
       stockCode: stockCode || undefined,
@@ -442,7 +468,7 @@ const RightIssueCalculator: React.FC = () => {
     setNoOwnership(false); setHmetdLots(''); setHmetdPrice('');
     setCurrentTotalValue('Rp 0'); setNewLotsCount('0'); setNewAvgPrice('Rp 0'); setNewTotalValue('Rp 0');
     setFinalLots('0'); setFinalAvgPrice('Rp 0'); setFinalTotalValue('Rp 0'); setTheoreticalPrice('-');
-    setWarrantCount('0'); setRecommendation(null); setRecommendationText(''); setIsCalculated(false); setIsCalculating(false);
+    setWarrantCount('0'); setRecommendation(null); setRecommendationText(''); setIsCalculated(false); setIsCalculating(false); setTerpOnly(false);
     setNumericValues({ newSharesCount: 0, totalShares: 0, totalModal: 0, avgBaru: 0, terp: 0 });
     clearStorage();
   }, [clearStorage]);
@@ -540,6 +566,7 @@ const RightIssueCalculator: React.FC = () => {
     setFinalAvgPrice(item.results.finalAvgPrice); setFinalTotalValue(item.results.finalTotalValue);
     setTheoreticalPrice(item.results.theoreticalPrice); setWarrantCount(item.results.warrantCount);
     setRecommendation(item.results.recommendation);
+    setTerpOnly(false);
     
     const lots = parseInt(item.inputs.currentLots) || 0;
     const shares = lots * 100;
@@ -666,7 +693,7 @@ const RightIssueCalculator: React.FC = () => {
     <>
       <ShareButtons
         resultRef={resultRef}
-        isCalculated={isCalculated}
+        isCalculated={isCalculated && !terpOnly}
         shareData={{ stockCode, ratioOld, ratioNew, rightPrice, cumDatePrice, currentLots, currentAvgPrice }}
         exportData={{ currentTotalValue, newSharesCount: newLotsCount, newTotalValue, finalShares: finalLots, finalAvgPrice, finalTotalValue, theoreticalPrice, recommendation, recommendationText, hasWarrant, warrantCount }}
         pdfData={{ stockCode, ratioOld, ratioNew, rightPrice, cumDatePrice, currentLots, currentAvgPrice, hasWarrant, warrantRatioOld, warrantRatioNew, newLotsCount, finalLots, finalAvgPrice, finalTotalValue, theoreticalPrice, recommendation, recommendationText, warrantCount, currentTotalValue, newTotalValue }}
@@ -732,9 +759,10 @@ const RightIssueCalculator: React.FC = () => {
                 finalAvgPrice={finalAvgPrice} theoreticalPrice={theoreticalPrice}
                 finalLots={finalLots} finalTotalValue={finalTotalValue} newLotsCount={newLotsCount} newTotalValue={newTotalValue}
                 recommendation={recommendation} recommendationText={recommendationText}
+                terpOnly={terpOnly}
               />
             </div>
-            {isCalculated && !noOwnership && (
+            {isCalculated && !noOwnership && !terpOnly && (
               <Suspense fallback={<LazyFallback />}>
                 <ScenarioComparison
                   isCalculated={isCalculated}
@@ -754,7 +782,7 @@ const RightIssueCalculator: React.FC = () => {
             <div className="flex md:hidden items-center justify-center gap-2 py-2">
               <ShareButtons
                 resultRef={resultRef}
-                isCalculated={isCalculated}
+                isCalculated={isCalculated && !terpOnly}
                 shareData={{ stockCode, ratioOld, ratioNew, rightPrice, cumDatePrice, currentLots, currentAvgPrice }}
                 exportData={{ currentTotalValue, newSharesCount: newLotsCount, newTotalValue, finalShares: finalLots, finalAvgPrice, finalTotalValue, theoreticalPrice, recommendation, recommendationText, hasWarrant, warrantCount }}
                 pdfData={{ stockCode, ratioOld, ratioNew, rightPrice, cumDatePrice, currentLots, currentAvgPrice, hasWarrant, warrantRatioOld, warrantRatioNew, newLotsCount, finalLots, finalAvgPrice, finalTotalValue, theoreticalPrice, recommendation, recommendationText, warrantCount, currentTotalValue, newTotalValue }}
@@ -767,10 +795,10 @@ const RightIssueCalculator: React.FC = () => {
           </>
         )}
 
-        {hasWarrant && <WarrantResultSection warrantCount={warrantCount} isCalculated={isCalculated} />}
+        {hasWarrant && !terpOnly && <WarrantResultSection warrantCount={warrantCount} isCalculated={isCalculated} />}
 
-        {/* Advanced sections — only in Pro mode */}
-        {!isSimple && (
+        {/* Advanced sections — only in Pro mode (butuh data kepemilikan) */}
+        {!isSimple && !terpOnly && (
           <>
             <ConclusionSection newLots={newLotsCount} exercisePrice={rightPrice ? formatCurrency(parseInt(rightPrice)) : 'Rp 0'} totalCost={newTotalValue} newAvgPrice={isCalculated ? finalAvgPrice : '-'} theoreticalPrice={theoreticalPrice} recommendation={recommendation} recommendationText={recommendationText} isCalculated={isCalculated} />
             {isCalculated && (
@@ -807,7 +835,7 @@ const RightIssueCalculator: React.FC = () => {
     <div className="min-h-dvh bg-background flex flex-col">
       {/* Floating Summary Bar — desktop only; mobile uses SmartResultBar */}
       <FloatingSummary
-        isVisible={!isMobile && resultsOutOfView && isCalculated}
+        isVisible={!isMobile && resultsOutOfView && isCalculated && !terpOnly}
         stockCode={stockCode || undefined}
         avgPrice={finalAvgPrice}
         terp={theoreticalPrice}
@@ -815,7 +843,7 @@ const RightIssueCalculator: React.FC = () => {
       />
       {/* Mobile sticky result bar — always visible when calculated */}
       <SmartResultBar
-        isVisible={isMobile && isCalculated}
+        isVisible={isMobile && isCalculated && !terpOnly}
         stockCode={stockCode || undefined}
         finalTotalValue={finalTotalValue}
         recommendation={recommendation}
@@ -932,7 +960,7 @@ const RightIssueCalculator: React.FC = () => {
         />
       )}
 
-      <BackToTopButton />
+      <BackToTopButton aboveResultBar={isMobile && isCalculated && !terpOnly} />
 
       {/* Pull-to-refresh indicator (mobile) */}
       <PullToRefreshIndicator

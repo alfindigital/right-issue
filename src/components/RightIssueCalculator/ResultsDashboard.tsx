@@ -15,6 +15,8 @@ interface ResultsDashboardProps {
   newTotalValue: string;
   recommendation: 'positive' | 'negative' | null;
   recommendationText: string;
+  /** Dihitung tanpa data kepemilikan: tampilkan TERP saja. */
+  terpOnly?: boolean;
 }
 
 const ResultsSkeleton: React.FC = () => (
@@ -62,11 +64,32 @@ const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
   newTotalValue,
   recommendation,
   recommendationText,
+  terpOnly = false,
 }) => {
   const { language } = useLanguage();
 
   if (isLoading) return <ResultsSkeleton />;
   if (!isCalculated) return null;
+
+  if (terpOnly) {
+    return (
+      <div className="space-y-2.5 animate-fade-in motion-reduce:animate-none" aria-live="polite">
+        <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-gradient-to-br from-card via-card to-primary/5 p-3.5">
+          <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">
+            {language === 'id' ? 'TERP (harga teoritis setelah RI)' : 'TERP (theoretical ex-rights price)'}
+          </p>
+          <span className="text-2xl md:text-3xl font-black text-foreground animate-number-pop">
+            {theoreticalPrice}
+          </span>
+          <p className="text-xs text-muted-foreground mt-1">
+            {language === 'id'
+              ? 'Isi jumlah lot & harga rata-rata untuk melihat jatah RI, harga rata-rata baru, dan rekomendasi tebus.'
+              : 'Fill in your lots & average price to see the RI allocation, new average price, and exercise recommendation.'}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   // Parse numeric values for comparison
   const avgNum = parseInt(finalAvgPrice.replace(/[^\d]/g, '')) || 0;

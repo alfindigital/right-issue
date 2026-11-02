@@ -2,7 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const BackToTopButton: React.FC = () => {
+interface Props {
+  /** HP: bilah ringkasan hasil (SmartResultBar) tampil di bawah; naikkan tombol agar tidak menutupinya. */
+  aboveResultBar?: boolean;
+}
+
+const BackToTopButton: React.FC<Props> = ({ aboveResultBar = false }) => {
   const [isVisible, setIsVisible] = useState(false);
   const { t } = useLanguage();
 
@@ -31,7 +36,7 @@ const BackToTopButton: React.FC = () => {
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-20 right-4 z-50 p-3 rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-all duration-200 animate-scale-bounce hover:animate-float-bounce active:scale-95"
+      className={`fixed ${aboveResultBar ? 'bottom-32' : 'bottom-20'} right-4 z-50 p-3 rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-all duration-200 animate-scale-bounce hover:animate-float-bounce active:scale-95`}
       aria-label={t('backToTop.label')}
     >
       <ArrowUp className="w-5 h-5" />
