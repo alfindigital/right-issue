@@ -341,7 +341,7 @@ ${isPositive ? '✅' : '⚠️'} TERP ${exportData.theoreticalPrice} (${isPositi
                   {language === 'id' ? 'PDF Ringkas (1 hal)' : 'PDF Compact (1 page)'}
                 </span>
                 <span className="text-[10px] text-muted-foreground">
-                  {language === 'id' ? 'Input utama + rekomendasi' : 'Main inputs + recommendation'}
+                  {language === 'id' ? 'Input utama + perbandingan TERP' : 'Main inputs + TERP comparison'}
                 </span>
               </div>
             </DropdownMenuItem>

@@ -6,6 +6,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Slider } from '@/components/ui/slider';
 import { track } from '@/lib/analytics';
 import { readVersioned, writeVersioned } from '@/lib/safeStorage';
+import { scenarioOutcomeNote } from '@/lib/resultCopy';
 
 const FEES_KEY = 'ri-scenario-fees';
 const FEES_VERSION = 1;
@@ -66,7 +67,7 @@ const ScenarioComparison = React.forwardRef<HTMLDivElement, ScenarioComparisonPr
   newSharesCount,
   currentAvgPrice,
 }, ref) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [partialPercent, setPartialPercent] = useState(50);
   const [isSliding, setIsSliding] = useState(false);
   const [animationKey, setAnimationKey] = useState(0);
@@ -467,6 +468,14 @@ const ScenarioComparison = React.forwardRef<HTMLDivElement, ScenarioComparisonPr
                   {formatCurrency(bestScenario.profit)} ({formatPercent(bestScenario.percentage)})
                 </span>
               </p>
+              <p className="text-[10px] text-muted-foreground mt-1">
+                {language === 'id'
+                  ? `Dibandingkan nilai saham lama pada harga cum date${fees.enabled ? ', setelah biaya transaksi' : ', tanpa biaya transaksi'}. Estimasi, bukan saran.`
+                  : `Versus existing shares valued at the cum-date price${fees.enabled ? ', after transaction fees' : ', excluding transaction fees'}. Estimate, not advice.`}
+              </p>
+              {scenarioOutcomeNote(scenarios.map(s => s.profit), language) && (
+                <p className="text-[10px] font-semibold text-red-500 mt-1">{scenarioOutcomeNote(scenarios.map(s => s.profit), language)}</p>
+              )}
             </div>
           )}
 

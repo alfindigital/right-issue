@@ -3,6 +3,7 @@ import { TrendingUp, Layers, DollarSign, BarChart3, ArrowDown, ArrowUp, CheckCir
 import StatCard from './StatCard';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { comparisonFromLegacy, priceComparisonTitle } from '@/lib/resultCopy';
 
 interface ResultsDashboardProps {
   isCalculated: boolean;
@@ -83,8 +84,8 @@ const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
           </span>
           <p className="text-xs text-muted-foreground mt-1">
             {language === 'id'
-              ? 'Isi jumlah lot & harga rata-rata untuk melihat jatah RI, harga rata-rata baru, dan rekomendasi tebus.'
-              : 'Fill in your lots & average price to see the RI allocation, new average price, and exercise recommendation.'}
+              ? 'Isi jumlah lot & harga rata-rata untuk melihat jatah RI, harga rata-rata baru, dan perbandingannya dengan TERP.'
+              : 'Fill in your lots & average price to see the RI allocation, new average price, and how it compares with TERP.'}
           </p>
         </div>
       </div>
@@ -95,6 +96,8 @@ const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
   const avgNum = parseInt(finalAvgPrice.replace(/[^\d]/g, '')) || 0;
   const terpNum = parseInt(theoreticalPrice.replace(/[^\d]/g, '')) || 0;
   const isBelow = avgNum < terpNum;
+  const cmp = comparisonFromLegacy(recommendation, avgNum, terpNum);
+  const cmpTitle = priceComparisonTitle(cmp, language);
   const diffPercent = avgNum > 0 ? (((terpNum - avgNum) / avgNum) * 100).toFixed(1) : '0';
 
   return (
@@ -124,12 +127,10 @@ const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
             </div>
             <div className="min-w-0">
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">
-                {language === 'id' ? 'Rekomendasi' : 'Recommendation'}
+                {language === 'id' ? 'Perbandingan harga' : 'Price comparison'}
               </p>
               <p className="text-base md:text-lg font-black text-foreground leading-tight">
-                {recommendation === 'positive'
-                  ? (language === 'id' ? 'Tebus berpotensi menguntungkan' : 'Exercise potentially profitable')
-                  : (language === 'id' ? 'Pertimbangkan alternatif' : 'Consider alternatives')}
+                {cmpTitle}
               </p>
             </div>
           </div>
@@ -213,9 +214,7 @@ const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
             )}
             <div>
               <p className="text-xs font-bold text-foreground mb-1">
-                {recommendation === 'positive'
-                  ? (language === 'id' ? 'Menebus RI Berpotensi Menguntungkan' : 'Exercising RI Potentially Profitable')
-                  : (language === 'id' ? 'Pertimbangkan Alternatif Lain' : 'Consider Other Alternatives')}
+                {cmpTitle}
               </p>
               <p className="text-[11px] text-muted-foreground leading-relaxed">{recommendationText}</p>
             </div>

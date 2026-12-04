@@ -31,6 +31,7 @@ import { parseDecimalId } from '@/lib/parseDecimal';
 import { useAutoSave } from '@/hooks/useAutoSave';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { toast } from '@/hooks/use-toast';
+import { priceComparisonText } from '@/lib/resultCopy';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useSwipeGesture } from '@/hooks/useSwipeGesture';
@@ -380,8 +381,6 @@ const RightIssueCalculator: React.FC = () => {
       setWarrantCount('0');
     }
 
-    const priceDiff = terpRounded - finalAvg;
-    const priceDiffPercent = finalAvg > 0 ? ((priceDiff / finalAvg) * 100).toFixed(2) : '0';
 
     // Detect premium vs discount RI: harga pelaksanaan vs harga pasar (cum price).
     // - Discount (riPrice < cumPrice): HMETD punya nilai teoritis positif → biasanya rasional menebus.
@@ -392,31 +391,17 @@ const RightIssueCalculator: React.FC = () => {
     const priceGap = riPrice - cumPrice;
     const priceGapPct = cumPrice > 0 ? ((priceGap / cumPrice) * 100).toFixed(2) : '0';
 
-    if (isPremiumRI) {
-      // Premium: hampir selalu kurang menguntungkan menebus dari sisi harga.
-      setRecommendation('negative');
-      setRecommendationText(
-        `Harga pelaksanaan (${formatCurrency(riPrice)}) berada Rp ${formatNumber(priceGap)} (${priceGapPct}%) di ATAS harga pasar (${formatCurrency(cumPrice)}). Rights berpotensi tidak bernilai (HMETD ≈ 0) sehingga menebus akan menaikkan harga rata-rata Anda. Umumnya lebih rasional untuk tidak menebus, atau menjual HMETD selama masih likuid.`
-      );
-      haptic(15);
-    } else if (finalAvg < terpRounded) {
-      setRecommendation('positive');
-      const discountNote = isDiscountRI
-        ? ` Harga pelaksanaan (${formatCurrency(riPrice)}) juga berada di bawah harga pasar (${formatCurrency(cumPrice)}) — HMETD memiliki nilai teoritis positif.`
-        : '';
-      setRecommendationText(
-        `Harga rata-rata baru Anda (${formatCurrency(finalAvg)}) berada Rp ${formatNumber(priceDiff)} (${priceDiffPercent}%) di bawah TERP (${formatCurrency(terpRounded)}). Secara teoritis, menebus RI berpotensi memberikan keuntungan.${discountNote}`
-      );
-      hapticSuccess();
-    } else {
-      setRecommendation('negative');
-      const negativeDiff = Math.abs(priceDiff);
-      const negativeDiffPercent = finalAvg > 0 ? ((negativeDiff / finalAvg) * 100).toFixed(2) : '0';
-      setRecommendationText(
-        `Harga rata-rata baru Anda (${formatCurrency(finalAvg)}) berada Rp ${formatNumber(negativeDiff)} (${negativeDiffPercent}%) di atas atau sama dengan TERP (${formatCurrency(terpRounded)}). Pertimbangkan alternatif seperti menjual HMETD.`
-      );
-      haptic(15);
-    }
+    // Neutral price comparison only; `recommendation` keeps legacy meaning (positive = avg below TERP, non-premium).
+    setRecommendation(!isPremiumRI && finalAvg < terpRounded ? 'positive' : 'negative');
+    setRecommendationText(
+      priceComparisonText(finalAvg, terpRounded, language) +
+      (isPremiumRI
+        ? (language === 'id'
+            ? ` Harga pelaksanaan (${formatCurrency(riPrice)}) berada ${priceGapPct}% di atas harga cum date (${formatCurrency(cumPrice)}), sehingga nilai teoritis HMETD ≈ 0.`
+            : ` The exercise price (${formatCurrency(riPrice)}) is ${priceGapPct}% above the cum-date price (${formatCurrency(cumPrice)}), so the theoretical HMETD value is ≈ 0.`)
+        : '')
+    );
+    haptic(15);
 
     reveal();
 
@@ -440,7 +425,7 @@ const RightIssueCalculator: React.FC = () => {
       recommendation: !isPremiumRI && finalAvg < terpRounded ? 'positive' : 'negative',
       riMode: isPremiumRI ? 'premium' : (isDiscountRI ? 'discount' : 'parity'),
     });
-  }, [ratioOld, ratioNew, rightPrice, cumDatePrice, currentLots, currentAvgPrice, hasWarrant, warrantRatioOld, warrantRatioNew, stockCode, addToHistory, noOwnership, hmetdLots, hmetdPrice]);
+  }, [ratioOld, ratioNew, rightPrice, cumDatePrice, currentLots, currentAvgPrice, hasWarrant, warrantRatioOld, warrantRatioNew, stockCode, addToHistory, noOwnership, hmetdLots, hmetdPrice, language]);
 
   // Load ELPI demo data — right issue terbaru IDX 2026 (rasio 200:57 @ Rp350).
   const loadDemo = useCallback(() => {
@@ -586,18 +571,8 @@ const RightIssueCalculator: React.FC = () => {
     
     setNumericValues({ newSharesCount: newShares, totalShares, totalModal: totalValue, avgBaru: finalAvg, terp });
     
-    const priceDiff = terp - finalAvg;
-    const priceDiffPercent = finalAvg > 0 ? ((Math.abs(priceDiff) / finalAvg) * 100).toFixed(2) : '0';
     
-    if (item.results.recommendation === 'positive') {
-      setRecommendationText(
-        `Harga rata-rata baru Anda (${item.results.finalAvgPrice}) berada Rp ${formatNumber(priceDiff)} (${priceDiffPercent}%) di bawah TERP (${item.results.theoreticalPrice}). Secara teoritis, menebus RI berpotensi memberikan keuntungan.`
-      );
-    } else {
-      setRecommendationText(
-        `Harga rata-rata baru Anda (${item.results.finalAvgPrice}) berada Rp ${formatNumber(Math.abs(priceDiff))} (${priceDiffPercent}%) di atas atau sama dengan TERP (${item.results.theoreticalPrice}). Pertimbangkan alternatif seperti menjual HMETD.`
-      );
-    }
+    setRecommendationText(priceComparisonText(finalAvg, terp, language));
     
     setIsCalculated(true);
   }, [language]);
@@ -848,9 +823,9 @@ const RightIssueCalculator: React.FC = () => {
         finalTotalValue={finalTotalValue}
         recommendation={recommendation}
         recommendationLabel={
-          recommendation === 'positive'
-            ? (language === 'id' ? 'Tebus' : 'Exercise')
-            : (language === 'id' ? 'Tahan' : 'Hold')
+          (recommendation === 'positive'
+            ? 'Avg < TERP'
+            : 'Avg ≥ TERP')
         }
         onTap={() => resultsDashboardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
       />

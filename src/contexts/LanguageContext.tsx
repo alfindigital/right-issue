@@ -176,13 +176,13 @@ const translations: Record<Language, Record<string, string>> = {
     'scenario.sell': 'Jual',
     'scenario.sellHmetd': 'Jual HMETD',
     'scenario.sellHmetdDesc': 'Jual semua hak HMETD',
-    'scenario.bestOption': 'Opsi Terbaik',
+    'scenario.bestOption': 'Estimasi Tertinggi',
     'scenario.best': 'Terbaik',
-    'scenario.potentialProfit': 'Potensi Keuntungan',
+    'scenario.potentialProfit': 'Estimasi P/L bersih',
     'scenario.cost': 'Biaya',
     'scenario.finalShares': 'Saham Akhir',
     'scenario.finalValue': 'Nilai Akhir',
-    'scenario.profitLoss': 'Profit/Loss',
+    'scenario.profitLoss': 'Estimasi P/L bersih',
     
     // Budget Planner
     'budgetPlanner.title': 'Budget Planner',
@@ -393,13 +393,13 @@ const translations: Record<Language, Record<string, string>> = {
     'scenario.sell': 'Sell',
     'scenario.sellHmetd': 'Sell HMETD',
     'scenario.sellHmetdDesc': 'Sell all HMETD rights',
-    'scenario.bestOption': 'Best Option',
+    'scenario.bestOption': 'Highest Estimate',
     'scenario.best': 'Best',
-    'scenario.potentialProfit': 'Potential Profit',
+    'scenario.potentialProfit': 'Estimated net P/L',
     'scenario.cost': 'Cost',
     'scenario.finalShares': 'Final Shares',
     'scenario.finalValue': 'Final Value',
-    'scenario.profitLoss': 'Profit/Loss',
+    'scenario.profitLoss': 'Estimated net P/L',
     
     // Budget Planner
     'budgetPlanner.title': 'Budget Planner',
