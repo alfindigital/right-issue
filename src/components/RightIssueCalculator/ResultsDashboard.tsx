@@ -98,7 +98,8 @@ const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
   const isBelow = avgNum < terpNum;
   const cmp = comparisonFromLegacy(recommendation, avgNum, terpNum);
   const cmpTitle = priceComparisonTitle(cmp, language);
-  const diffPercent = avgNum > 0 ? (((terpNum - avgNum) / avgNum) * 100).toFixed(1) : '0';
+  // Avg vs TERP as a percentage of TERP.
+  const diffPercent = terpNum > 0 ? (((avgNum - terpNum) / terpNum) * 100).toFixed(1) : '0';
 
   return (
     <div className="space-y-2.5 animate-fade-in motion-reduce:animate-none" aria-live="polite">

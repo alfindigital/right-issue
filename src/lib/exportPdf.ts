@@ -1,3 +1,4 @@
+import { comparisonFromLegacy, priceComparisonUpper } from './resultCopy';
 import { track } from '@/lib/analytics';
 
 export interface ExportPDFData {
@@ -122,14 +123,14 @@ export async function generateRightIssuePDF(
     }
   };
 
+  const cmp = comparisonFromLegacy(data.recommendation, parseInt(data.finalAvgPrice.replace(/[^\d]/g, '')) || 0, parseInt(data.theoreticalPrice.replace(/[^\d]/g, '')) || 0);
+
   if (variant === 'compact') {
-    const isPositive = data.recommendation === 'positive';
+    const isPositive = cmp === 'below';
     const banner = isPositive ? colors.success : colors.danger;
     const bannerLabel = !data.recommendation
       ? (language === 'id' ? 'BELUM ADA PERBANDINGAN' : 'NO COMPARISON')
-      : isPositive
-        ? (language === 'id' ? 'RATA-RATA BARU DI BAWAH TERP' : 'NEW AVERAGE BELOW TERP')
-        : (language === 'id' ? 'RATA-RATA BARU SAMA/DI ATAS TERP' : 'NEW AVERAGE AT/ABOVE TERP');
+      : priceComparisonUpper(cmp, language);
 
     doc.setFillColor(...banner);
     doc.roundedRect(margin, y, contentWidth, 16, 2, 2, 'F');
@@ -230,11 +231,9 @@ export async function generateRightIssuePDF(
   drawSectionTitle(language === 'id' ? 'Perbandingan dengan TERP' : 'Comparison with TERP');
 
   if (data.recommendation) {
-    const isPositive = data.recommendation === 'positive';
+    const isPositive = cmp === 'below';
     const badgeColor = isPositive ? colors.success : colors.danger;
-    const badgeText = isPositive
-      ? (language === 'id' ? 'DI BAWAH TERP' : 'BELOW TERP')
-      : (language === 'id' ? 'SAMA/DI ATAS TERP' : 'AT/ABOVE TERP');
+    const badgeText = priceComparisonUpper(cmp, language);
 
     doc.setFillColor(...badgeColor);
     doc.roundedRect(margin, y - 1, doc.getTextWidth(badgeText) + 8, 6, 1.5, 1.5, 'F');

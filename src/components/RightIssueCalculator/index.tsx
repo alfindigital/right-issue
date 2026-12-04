@@ -31,7 +31,7 @@ import { parseDecimalId } from '@/lib/parseDecimal';
 import { useAutoSave } from '@/hooks/useAutoSave';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { toast } from '@/hooks/use-toast';
-import { priceComparisonText } from '@/lib/resultCopy';
+import { priceComparisonText, comparisonFromLegacy, priceComparisonShort } from '@/lib/resultCopy';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useSwipeGesture } from '@/hooks/useSwipeGesture';
@@ -225,6 +225,9 @@ const RightIssueCalculator: React.FC = () => {
     avgBaru: 0,
     terp: 0,
   });
+  // Display direction comes from the real avg vs TERP; the stored `recommendation` flag stays legacy-only.
+  const displayComparison = comparisonFromLegacy(recommendation, numericValues.avgBaru, numericValues.terp);
+  const displayRecommendation: 'positive' | 'negative' | null = recommendation === null ? null : (displayComparison === 'below' ? 'positive' : 'negative');
 
   const [ratioError, setRatioError] = useState('');
   const [warrantRatioError, setWarrantRatioError] = useState('');
@@ -775,7 +778,7 @@ const RightIssueCalculator: React.FC = () => {
         {/* Advanced sections — only in Pro mode (butuh data kepemilikan) */}
         {!isSimple && !terpOnly && (
           <>
-            <ConclusionSection newLots={newLotsCount} exercisePrice={rightPrice ? formatCurrency(parseInt(rightPrice)) : 'Rp 0'} totalCost={newTotalValue} newAvgPrice={isCalculated ? finalAvgPrice : '-'} theoreticalPrice={theoreticalPrice} recommendation={recommendation} recommendationText={recommendationText} isCalculated={isCalculated} />
+            <ConclusionSection newLots={newLotsCount} exercisePrice={rightPrice ? formatCurrency(parseInt(rightPrice)) : 'Rp 0'} totalCost={newTotalValue} newAvgPrice={isCalculated ? finalAvgPrice : '-'} theoreticalPrice={theoreticalPrice} recommendation={displayRecommendation} recommendationText={recommendationText} isCalculated={isCalculated} />
             {isCalculated && (
               <AdvancedSectionsAccordion
                 isCalculated={isCalculated}
@@ -814,19 +817,15 @@ const RightIssueCalculator: React.FC = () => {
         stockCode={stockCode || undefined}
         avgPrice={finalAvgPrice}
         terp={theoreticalPrice}
-        recommendation={recommendation}
+        recommendation={displayRecommendation}
       />
       {/* Mobile sticky result bar — always visible when calculated */}
       <SmartResultBar
         isVisible={isMobile && isCalculated && !terpOnly}
         stockCode={stockCode || undefined}
         finalTotalValue={finalTotalValue}
-        recommendation={recommendation}
-        recommendationLabel={
-          (recommendation === 'positive'
-            ? 'Avg < TERP'
-            : 'Avg ≥ TERP')
-        }
+        recommendation={displayRecommendation}
+        recommendationLabel={priceComparisonShort(displayComparison)}
         onTap={() => resultsDashboardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
       />
       {/* Header - Gradient with branding (sticky) */}

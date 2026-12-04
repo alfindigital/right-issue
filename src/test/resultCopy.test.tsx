@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import ResultsDashboard from "@/components/RightIssueCalculator/ResultsDashboard";
-import { priceComparison, priceComparisonText, scenarioOutcomeNote } from "@/lib/resultCopy";
+import { priceComparison, priceComparisonText, scenarioOutcomeNote, comparisonFromLegacy, priceComparisonShort, priceComparisonTitle } from "@/lib/resultCopy";
 
 const renderDash = (recommendation: "positive" | "negative", avg: string, terp: string) =>
   render(
@@ -40,5 +40,24 @@ describe("neutral RI result copy", () => {
     expect(scenarioOutcomeNote([-1230, -5000], "en")).toMatch(/still shows a loss/);
     expect(scenarioOutcomeNote([0, -10], "en")).toMatch(/break-even/);
     expect(scenarioOutcomeNote([500, -10], "en")).toBeNull();
+  });
+
+  it("premium RI: legacy flag negative but avg below TERP still displays below", () => {
+    const c = comparisonFromLegacy("negative", 900, 1000);
+    expect(c).toBe("below");
+    expect(priceComparisonShort(c)).toBe("Avg < TERP");
+    renderDash("negative", "Rp 900", "Rp 1.000");
+    expect(screen.getAllByText(/di bawah TERP/i).length).toBeGreaterThan(0);
+  });
+
+  it("equal reads equal, not at/above", () => {
+    const c = comparisonFromLegacy("negative", 1000, 1000);
+    expect(priceComparisonShort(c)).toBe("Avg = TERP");
+    expect(priceComparisonTitle(c, "en")).toBe("New average equal to TERP");
+  });
+
+  it("percentage below TERP uses TERP as denominator", () => {
+    // 1000 vs TERP 800: diff 200 → 25% of TERP (not 20% of avg)
+    expect(priceComparisonText(1000, 800, "en")).toMatch(/\(25\.00%\) above TERP/);
   });
 });

@@ -11,6 +11,13 @@ export const priceComparison = (avg: number, terp: number): PriceComparison =>
 export const comparisonFromLegacy = (rec: 'positive' | 'negative' | null, avg: number, terp: number): PriceComparison =>
   avg > 0 && terp > 0 ? priceComparison(avg, terp) : rec === 'positive' ? 'below' : 'above';
 
+/** Short label for compact surfaces (mobile bar). */
+export const priceComparisonShort = (c: PriceComparison): string =>
+  c === 'below' ? 'Avg < TERP' : c === 'equal' ? 'Avg = TERP' : 'Avg > TERP';
+
+/** Uppercase label for PDF headings. */
+export const priceComparisonUpper = (c: PriceComparison, lang: Lang): string => priceComparisonTitle(c, lang).toUpperCase();
+
 export const priceComparisonTitle = (c: PriceComparison, lang: Lang): string => {
   if (lang === 'id') return c === 'below' ? 'Rata-rata baru di bawah TERP' : c === 'equal' ? 'Rata-rata baru sama dengan TERP' : 'Rata-rata baru di atas TERP';
   return c === 'below' ? 'New average below TERP' : c === 'equal' ? 'New average equal to TERP' : 'New average above TERP';
@@ -19,7 +26,8 @@ export const priceComparisonTitle = (c: PriceComparison, lang: Lang): string => 
 export const priceComparisonText = (avg: number, terp: number, lang: Lang): string => {
   const c = priceComparison(avg, terp);
   const diff = Math.abs(terp - avg);
-  const pct = avg > 0 ? ((diff / avg) * 100).toFixed(2) : '0';
+  // Percentage of TERP (denominator = TERP).
+  const pct = terp > 0 ? ((diff / terp) * 100).toFixed(2) : '0';
   const note = lang === 'id'
     ? ' TERP adalah harga acuan teoritis setelah RI, bukan prediksi harga pasar. Hasil ini perbandingan harga, bukan saran tebus atau jual.'
     : ' TERP is a theoretical post-rights reference price, not a market forecast. This is a price comparison, not exercise or sell advice.';
