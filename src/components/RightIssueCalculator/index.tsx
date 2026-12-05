@@ -739,6 +739,17 @@ const RightIssueCalculator: React.FC = () => {
                 recommendation={recommendation} recommendationText={recommendationText}
                 terpOnly={terpOnly}
               />
+              {isCalculated && !isCalculating && (
+                <a
+                  href="https://avg.lotmetrik.my.id/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('avg_link_clicked')}
+                  className="mt-2 inline-flex min-h-11 items-center rounded-sm text-sm text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2"
+                >
+                  {language === 'id' ? 'Simulasikan beli tambahan' : 'Simulate buying more shares'}
+                </a>
+              )}
             </div>
             {isCalculated && !noOwnership && !terpOnly && (
               <Suspense fallback={<LazyFallback />}>

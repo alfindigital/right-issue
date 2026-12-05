@@ -23,6 +23,7 @@ declare global {
 
 export type AnalyticsEvent =
   | 'calculate_clicked'
+  | 'avg_link_clicked'
   | 'scenario_viewed'
   | 'pdf_exported'
   | 'share_link_copied'
