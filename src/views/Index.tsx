@@ -49,7 +49,7 @@ export const faqJsonLd = {
       name: 'Apakah wajib menebus Right Issue?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Tidak wajib. Pemegang saham bisa menebus seluruh, sebagian, atau menjual hak HMETD-nya di pasar selama periode perdagangan rights. Keputusan sebaiknya berdasarkan analisis TERP dan prospek emiten.',
+        text: 'Tidak wajib. Pemegang saham bisa menebus seluruh, sebagian, atau menjual hak HMETD-nya di pasar selama periode perdagangan rights. Kalkulator ini menghitung angka tiap pilihan; keputusan sepenuhnya di tangan investor.',
       },
     },
   ],

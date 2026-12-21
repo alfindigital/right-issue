@@ -386,8 +386,8 @@ const RightIssueCalculator: React.FC = () => {
 
 
     // Detect premium vs discount RI: harga pelaksanaan vs harga pasar (cum price).
-    // - Discount (riPrice < cumPrice): HMETD punya nilai teoritis positif → biasanya rasional menebus.
-    // - Premium (riPrice > cumPrice): HMETD tidak menguntungkan; menebus menaikkan avg. Umumnya lebih baik tidak menebus.
+    // - Discount (riPrice < cumPrice): HMETD punya nilai teoritis positif → nilai teoritis HMETD > 0.
+    // - Premium (riPrice > cumPrice): nilai teoritis HMETD negatif; menebus menaikkan avg.
     // - Setara (riPrice ≈ cumPrice): netral.
     const isPremiumRI = cumPrice > 0 && riPrice > cumPrice;
     const isDiscountRI = cumPrice > 0 && riPrice < cumPrice;

@@ -108,8 +108,8 @@ export const stepsData: { step: number; icon: LucideIcon; id_title: string; en_t
   {
     step: 4,
     icon: DecisionIcon,
-    id_title: 'Keputusan: Tebus atau Jual',
-    en_title: 'Decision: Exercise or Sell',
+    id_title: 'Pilihan atas HMETD',
+    en_title: 'HMETD Options',
     id_desc: 'Anda punya 3 pilihan:\n• Tebus penuh — bayar Rp 500 × 5.000 = Rp 2,5 juta, dapat 50 lot baru\n• Tebus sebagian — tebus 25 lot, jual 25 lot HMETD\n• Jual semua HMETD — dapat uang dari penjualan hak, tapi kepemilikan terdilusi',
     en_desc: 'You have 3 options:\n• Full exercise — pay Rp 500 × 5,000 = Rp 2.5M, get 50 new lots\n• Partial exercise — exercise 25 lots, sell 25 lots of HMETD\n• Sell all HMETD — receive cash from selling rights, but ownership gets diluted',
   },
@@ -118,8 +118,8 @@ export const stepsData: { step: number; icon: LucideIcon; id_title: string; en_t
     icon: Wallet,
     id_title: 'Tebus HMETD (Exercise)',
     en_title: 'Exercise HMETD',
-    id_desc: 'Jika menebus penuh: Total saham = 10.000 + 5.000 = 15.000 lembar (150 lot). Avg baru = (10.000 × 2.000 + 5.000 × 500) ÷ 15.000 = Rp 1.500. Avg baru di bawah TERP (Rp 1.833) → berpotensi untung!',
-    en_desc: 'If fully exercised: Total shares = 10,000 + 5,000 = 15,000 shares (150 lots). New avg = (10,000 × 2,000 + 5,000 × 500) ÷ 15,000 = Rp 1,500. New avg below TERP (Rp 1,833) → potential profit!',
+    id_desc: 'Jika menebus penuh: Total saham = 10.000 + 5.000 = 15.000 lembar (150 lot). Avg baru = (10.000 × 2.000 + 5.000 × 500) ÷ 15.000 = Rp 1.500. Avg baru di bawah TERP (Rp 1.833). Selisih ini hitungan teoritis, bukan jaminan harga pasar.',
+    en_desc: 'If fully exercised: Total shares = 10,000 + 5,000 = 15,000 shares (150 lots). New avg = (10,000 × 2,000 + 5,000 × 500) ÷ 15,000 = Rp 1,500. New avg below TERP (Rp 1,833). This gap is theoretical, not a market price guarantee.',
   },
   {
     step: 6,
@@ -158,10 +158,10 @@ export const faqData = [
     en_a: 'Theoretically, the price drops near TERP. However, the actual price is determined by the market — it can be above or below TERP depending on sentiment and demand. TERP is a theoretical reference, not a guarantee.',
   },
   {
-    id_q: 'Lebih baik tebus RI atau jual HMETD?',
-    en_q: 'Is it better to exercise RI or sell HMETD?',
-    id_a: 'Tergantung kondisi:\n• Tebus jika Anda yakin harga saham akan naik ke atas avg baru Anda\n• Jual HMETD jika butuh dana tunai atau ragu dengan prospek emiten\n• Pertimbangkan avg baru vs TERP — jika avg baru < TERP, menebus bisa menguntungkan\n\nGunakan fitur Perbandingan Skenario di kalkulator untuk analisis detail.',
-    en_a: 'It depends on the situation:\n• Exercise if you believe the stock price will rise above your new average\n• Sell HMETD if you need cash or are uncertain about the company\'s prospects\n• Consider new avg vs TERP — if new avg < TERP, exercising can be profitable\n\nUse the Scenario Comparison feature in the calculator for detailed analysis.',
+    id_q: 'Apa saja pilihan atas HMETD dan bedanya?',
+    en_q: 'What are the HMETD options and how do they differ?',
+    id_a: 'Ada tiga pilihan dengan akibat berbeda:\n• Tebus penuh: bayar harga pelaksanaan, jumlah saham bertambah, porsi kepemilikan tetap\n• Tebus sebagian: sebagian hak ditebus, sisanya bisa dijual selama periode perdagangan rights\n• Lepas semua HMETD: menerima uang hasil penjualan hak, porsi kepemilikan terdilusi\n\nFitur Perbandingan Skenario menghitung angka tiap pilihan (avg baru, TERP, dana, dilusi). Keputusan ada di tangan Anda; hitungan ini bukan rekomendasi.',
+    en_a: 'There are three options with different effects:\n• Full exercise: pay the exercise price, your shares increase, ownership stays the same\n• Partial exercise: exercise part of the rights, the rest can be sold during the rights trading period\n• Sell all HMETD: receive cash from selling the rights, ownership gets diluted\n\nThe Scenario Comparison feature calculates the numbers for each option (new avg, TERP, funds, dilution). The decision is yours; these numbers are not a recommendation.',
   },
   {
     id_q: 'Bagaimana jika lot saham saya menghasilkan HMETD pecahan?',

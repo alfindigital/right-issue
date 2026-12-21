@@ -83,11 +83,11 @@ const translations: Record<Language, Record<string, string>> = {
     'conclusion.exercisePrice': 'Harga Tebus',
     'conclusion.totalCost': 'Dana Dibutuhkan',
     'conclusion.newAvg': 'Avg Baru',
-    'conclusion.recommendation': 'Rekomendasi',
+    'conclusion.recommendation': 'Perbandingan',
     
     // Recommendations
-    'recommendation.positive': 'TERP lebih tinggi dari harga pelaksanaan. Right issue ini berpotensi menguntungkan.',
-    'recommendation.negative': 'TERP lebih rendah dari harga pelaksanaan. Pertimbangkan dengan hati-hati.',
+    'recommendation.positive': 'TERP lebih tinggi dari harga pelaksanaan.',
+    'recommendation.negative': 'TERP lebih rendah dari harga pelaksanaan.',
     
     // Advanced Analysis
     'advanced.title': 'Analisis Lanjutan',
@@ -191,7 +191,7 @@ const translations: Record<Language, Record<string, string>> = {
     'budgetPlanner.includeExercise': 'Termasuk Dana Tebus RI',
     'budgetPlanner.includeExerciseDesc': 'Budget akan mencakup biaya beli saham dan dana tebus RI',
     'budgetPlanner.excludeExerciseDesc': 'Budget hanya untuk beli saham, siapkan dana tebus RI terpisah',
-    'budgetPlanner.recommendation': 'Rekomendasi Lot',
+    'budgetPlanner.recommendation': 'Lot Sesuai Dana',
     'budgetPlanner.optimalLot': 'LOT OPTIMAL',
     'budgetPlanner.buyingCost': 'Biaya Beli',
     'budgetPlanner.exerciseCost': 'Dana Tebus',
@@ -300,11 +300,11 @@ const translations: Record<Language, Record<string, string>> = {
     'conclusion.exercisePrice': 'Exercise Price',
     'conclusion.totalCost': 'Funds Required',
     'conclusion.newAvg': 'New Avg',
-    'conclusion.recommendation': 'Recommendation',
+    'conclusion.recommendation': 'Comparison',
     
     // Recommendations
-    'recommendation.positive': 'TERP is higher than exercise price. This right issue is potentially profitable.',
-    'recommendation.negative': 'TERP is lower than exercise price. Consider carefully.',
+    'recommendation.positive': 'TERP is higher than exercise price.',
+    'recommendation.negative': 'TERP is lower than exercise price.',
     
     // Advanced Analysis
     'advanced.title': 'Advanced Analysis',
@@ -408,7 +408,7 @@ const translations: Record<Language, Record<string, string>> = {
     'budgetPlanner.includeExercise': 'Include Exercise Fund',
     'budgetPlanner.includeExerciseDesc': 'Budget includes share purchase and RI exercise cost',
     'budgetPlanner.excludeExerciseDesc': 'Budget only for share purchase, prepare RI exercise fund separately',
-    'budgetPlanner.recommendation': 'Lot Recommendation',
+    'budgetPlanner.recommendation': 'Lots Within Budget',
     'budgetPlanner.optimalLot': 'OPTIMAL LOT',
     'budgetPlanner.buyingCost': 'Buying Cost',
     'budgetPlanner.exerciseCost': 'Exercise Cost',
