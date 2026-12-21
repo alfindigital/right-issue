@@ -38,5 +38,14 @@ for (const f of ['admin.html', 'ri.html', '404.html', 'sitemap.xml', 'robots.txt
 }
 must(read('sitemap.xml').includes(`${ORIGIN}/edukasi`) && !read('sitemap.xml').includes('alfindigital'), 'sitemap.xml');
 
+// Font wajib dari situs sendiri: tidak boleh ada Google Fonts, dan berkas yang dirujuk harus ada.
+const css = fs.readdirSync(new URL('../dist/_astro', import.meta.url)).filter((f) => f.endsWith('.css')).map((f) => `_astro/${f}`);
+for (const f of ['index.html', 'edukasi.html', 'embed.html', 'admin.html', 'ri.html', '404.html', ...css].filter(exists)) {
+  const t = read(f);
+  must(!/fonts\.(googleapis|gstatic)\.com/.test(t), `${f}: masih memuat Google Fonts`);
+  for (const [, font] of t.matchAll(/\/(fonts\/[\w-]+\.woff2)/g)) must(exists(font), `${f}: ${font} tidak ada`);
+}
+must(css.some((f) => /font-family:\s*["']?Poppins["']?[;}]/.test(read(f))), 'CSS: @font-face Poppins tidak ada');
+
 if (fails.length) { console.error('CHECK-BUILD GAGAL:\n- ' + fails.join('\n- ')); process.exit(1); }
 console.log(`check-build OK (kata mentah: / ${words(home)}, /edukasi ${words(edu)}, /embed ${words(read('embed.html'))})`);
