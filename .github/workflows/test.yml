@@ -10,13 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
         with:
-          bun-version: latest
+          node-version: 24
+          cache: npm
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: npm ci
       - name: Run unit + smoke tests with coverage
-        run: bunx vitest run --coverage
+        run: npx vitest run --coverage
+      - name: Build (Astro + check-build)
+        run: npm run build
       - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v4

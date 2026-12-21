@@ -16,11 +16,11 @@
 - Perencana anggaran lot (Budget Lot Planner) dengan riwayatnya.
 - Bagikan hasil: tautan, simpan atau salin sebagai gambar, ekspor PDF, dan kode embed kalkulator mini (halaman `/embed`).
 - Halaman edukasi (`/edukasi`) dan halaman per kode saham (`/ri/:ticker`).
-- Bisa dipasang sebagai PWA, tema gelap, dua bahasa. Riwayat hitungan disimpan di penyimpanan lokal browser.
+- Bisa ditambahkan ke layar utama (tanpa mode offline), tema gelap, dua bahasa. Riwayat hitungan disimpan di penyimpanan lokal browser.
 
 ## Cara menjalankan di komputer sendiri / Run locally
 
-Butuh [Bun](https://bun.sh) (skrip `predev` dan `prebuild` memakai `bunx tsx`). Tidak perlu backend atau file `.env`.
+Butuh Node.js 22.23.4+ dan npm (Astro 7). Tidak perlu backend atau file `.env`.
 
 ```sh
 git clone https://github.com/alfindigital/right-issue.git
