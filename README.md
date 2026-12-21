@@ -1,178 +1,46 @@
-﻿# Lotmetrik — Right Issue Calculator for IDX Stocks
+# Lotmetrik Right Issue: Kalkulator HMETD Saham IDX / Right Issue Calculator
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite)](https://vitejs.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss)](https://tailwindcss.com)
-[![Supabase](https://img.shields.io/badge/Supabase-backend-3ECF8E?logo=supabase)](https://supabase.com)
 
-**Lotmetrik** is a free, bilingual (Indonesian/English) web application that calculates Right Issue (HMETD) mechanics for shares listed on the Indonesia Stock Exchange (IDX/BEI).
+**ID:** Kalkulator gratis untuk pemegang saham yang menerima right issue (HMETD) di Bursa Efek Indonesia. Masukkan rasio, harga tebus, dan jumlah lot, lalu lihat biaya tebus, rata-rata baru, dan TERP. Tersedia dalam Bahasa Indonesia dan Inggris.
 
-Live demo: https://lotmetrik.my.id
+**EN:** A free calculator for shareholders of IDX-listed companies facing a rights issue (HMETD). Enter the ratio, exercise price and lots to get the redemption cost, new average price and TERP. The UI is bilingual (Indonesian/English).
 
----
+**Coba langsung / Live demo: https://ri.lotmetrik.my.id**
 
-## Features
+## Yang bisa dilakukan / Features
 
-- **Right Issue Calculator** — input ratio, exercise price, cum price, and lot count to instantly get your allotment, total redemption cost, new average price, and TERP
-- **HMETD Premium/Discount Detection** — automatic contextual recommendation: redeem vs. sell HMETD on the market
-- **Buy HMETD from Market** — mode for investors who have no initial holdings but want to purchase HMETD rights
-- **Warrant Module** — calculate warrant exercise value and dilution impact
-- **Dilution Simulator** — model the effect of the rights issue on your portfolio percentage
-- **Target Price What-If** — scenario analysis for target prices post-RI
-- **Scenario Comparison** — compare multiple RI configurations side by side
-- **Budget Planner** — plan your capital allocation across multiple stocks
-- **PDF / CSV Export** — download calculation results for record-keeping
-- **Share Deep-Link** — share your exact calculation state via URL
-- **PWA / Offline** — installable as a Progressive Web App, works offline
-- **Dark Mode** — full dark/light theme support
-- **Bilingual** — Indonesian and English UI
+- Hitung hak yang didapat, biaya tebus, harga rata-rata baru, dan TERP dari rasio, harga tebus, harga cum, dan jumlah lot.
+- Mode tanpa kepemilikan: simulasi membeli HMETD dari pasar.
+- Modul waran, simulator dilusi, analisis target harga (what-if), dan perbandingan skenario.
+- Perencana anggaran lot (Budget Lot Planner) dengan riwayatnya.
+- Bagikan hasil: tautan, simpan atau salin sebagai gambar, ekspor PDF, dan kode embed kalkulator mini (halaman `/embed`).
+- Halaman edukasi (`/edukasi`) dan halaman per kode saham (`/ri/:ticker`).
+- Bisa dipasang sebagai PWA, tema gelap, dua bahasa. Riwayat hitungan disimpan di penyimpanan lokal browser.
 
----
+## Cara menjalankan di komputer sendiri / Run locally
 
-## Tech Stack
-
-| Layer        | Technology                          |
-|--------------|-------------------------------------|
-| Build tool   | Vite 5                              |
-| UI Framework | React 18 + TypeScript 5             |
-| Styling      | Tailwind CSS 3 + shadcn/ui          |
-| Backend      | Supabase (PostgreSQL + Edge Functions) |
-| State        | TanStack Query v5                   |
-| Charts       | Recharts                            |
-| PWA          | vite-plugin-pwa + Workbox           |
-| Testing      | Vitest + Testing Library            |
-| Routing      | React Router v6                     |
-
----
-
-## Quick Start
-
-### Prerequisites
-
-- Node.js 20+
-- A [Supabase](https://supabase.com) project (free tier is sufficient)
-
-### 1. Clone
+Butuh [Bun](https://bun.sh) (skrip `predev` dan `prebuild` memakai `bunx tsx`). Tidak perlu backend atau file `.env`.
 
 ```sh
 git clone https://github.com/alfindigital/right-issue.git
 cd right-issue
+bun install
+bun run dev        # buka http://localhost:8080
+bunx vitest run    # jalankan tes
+bun run build      # hasil di dist/
 ```
 
-### 2. Install dependencies
+Tumpukan teknologi: Vite, React 18, TypeScript, Tailwind CSS + shadcn/ui, Recharts, vite-plugin-pwa, Vitest.
 
-```sh
-npm install
-```
+## Catatan privasi / Privacy
 
-### 3. Configure environment
+Perhitungan berjalan di browser. Situs live memakai skrip statistik pengunjung Plausible dan Microsoft Clarity (lihat `index.html`), dan hosting Lovable menambahkan skrip statistiknya sendiri.
 
-```sh
-cp .env.example .env
-```
+## Catatan / Disclaimer
 
-Edit `.env` and fill in your Supabase credentials:
+Alat bantu hitung dan informasi, bukan saran investasi. / A calculation and information aid, not investment advice.
 
-```env
-VITE_SUPABASE_PROJECT_ID=your_project_id
-VITE_SUPABASE_URL=https://your_project_id.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your_anon_public_key
-```
+## Lisensi / License
 
-Find these in your Supabase Dashboard → Project Settings → API.
-
-### 4. Start development server
-
-```sh
-npm run dev
-```
-
-Open http://localhost:8080
-
-### 5. Run tests
-
-```sh
-npm test
-```
-
-### 6. Production build
-
-```sh
-npm run build
-```
-
-Output is in `dist/`.
-
----
-
-## Project Structure
-
-```
-right-issue/
-├── public/              # Static assets (icons, splash screens, sitemap)
-├── scripts/
-│   └── generate-sitemap.ts   # Pre-build sitemap generator
-├── src/
-│   ├── components/      # Reusable UI components
-│   │   └── RightIssueCalculator/   # Core calculator components
-│   ├── contexts/        # React context providers
-│   ├── hooks/           # Custom React hooks
-│   ├── integrations/
-│   │   └── supabase/    # Supabase client + type definitions
-│   ├── lib/             # Utilities and helpers
-│   ├── pages/           # Route-level page components
-│   │   ├── Index.tsx        # Main calculator page
-│   │   ├── Education.tsx    # RI education guide (Edukasi)
-│   │   ├── RiTicker.tsx     # Per-ticker RI detail page
-│   │   ├── Admin.tsx        # Admin panel
-│   │   ├── Embed.tsx        # Embeddable calculator widget
-│   │   └── NotFound.tsx     # 404 page
-│   ├── test/            # Test utilities and fixtures
-│   ├── App.tsx          # Root app component + routing
-│   └── main.tsx         # Application entry point
-├── supabase/
-│   ├── config.toml      # Supabase CLI configuration
-│   └── functions/       # Supabase Edge Functions
-├── tests/               # E2E and integration tests
-├── .env.example         # Environment variable template
-├── vite.config.ts       # Vite + PWA configuration
-└── vitest.config.ts     # Test configuration
-```
-
----
-
-## Environment Variables
-
-| Variable                        | Description                                 |
-|---------------------------------|---------------------------------------------|
-| `VITE_SUPABASE_PROJECT_ID`      | Your Supabase project ID                    |
-| `VITE_SUPABASE_URL`             | Your Supabase project URL                   |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Your Supabase anon (public) key             |
-
-See `.env.example` for a complete template. Never commit `.env` — it is in `.gitignore`.
-
----
-
-## Contributing
-
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
-- Branch naming conventions
-- Commit message format
-- Pull request checklist
-
----
-
-## Security
-
-Please review [SECURITY.md](SECURITY.md) for:
-- Vulnerability disclosure process
-- Credential hygiene guidance
-- Important notice about Supabase key rotation if you forked this repo
-
----
-
-## License
-
-MIT License — see [LICENSE](LICENSE) for details.
+[MIT](LICENSE)
