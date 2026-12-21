@@ -131,8 +131,17 @@ const RightIssueCalculator: React.FC = () => {
       else setTimeout(cb, 1200);
     };
     const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const;
+    // Numpad & info drawer kecil: mulai unduh segera saat interaksi pertama (touchstart datang
+    // sebelum focus), plus cadangan 4 dtk setelah load, supaya tap pertama tidak menunggu jaringan.
+    const warmSmall = () => {
+      import('./MobileNumpad');
+      import('./InfoDrawer');
+    };
+    const warmTimer = window.setTimeout(warmSmall, 4000);
     const run = () => {
       events.forEach((e) => window.removeEventListener(e, run));
+      window.clearTimeout(warmTimer);
+      warmSmall();
       idle(() => {
         importBudget();
         importEducation();
@@ -147,7 +156,10 @@ const RightIssueCalculator: React.FC = () => {
       });
     };
     events.forEach((e) => window.addEventListener(e, run, { passive: true }));
-    return () => events.forEach((e) => window.removeEventListener(e, run));
+    return () => {
+      window.clearTimeout(warmTimer);
+      events.forEach((e) => window.removeEventListener(e, run));
+    };
   }, []);
 
   // Mobile: track whether any input is focused (for sticky Hitung bar)
