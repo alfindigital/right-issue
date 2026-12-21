@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render } from "@testing-library/react";
-import { HelmetProvider } from "react-helmet-async";
+import { BrowserRouter } from "react-router-dom";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import App from "@/App";
 
@@ -25,11 +25,11 @@ beforeAll(() => {
 
 const renderApp = () =>
   render(
-    <HelmetProvider>
+    <BrowserRouter>
       <LanguageProvider>
         <App />
       </LanguageProvider>
-    </HelmetProvider>,
+    </BrowserRouter>,
   );
 
 describe("App smoke test", () => {

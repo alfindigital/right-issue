@@ -1,18 +1,6 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Semua crawler, termasuk bot AI (Googlebot, GPTBot, ClaudeBot, PerplexityBot, dll.), boleh membaca situs.
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /embed
 
-Sitemap: https://rightissue.alfindigital.com/sitemap.xml
+Sitemap: https://ri.lotmetrik.my.id/sitemap.xml

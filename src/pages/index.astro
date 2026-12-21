@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import AppRoot from '../components/AppRoot';
+import { pageMeta, webAppJsonLd, faqJsonLd, breadcrumbJsonLd } from '../views/Index';
+---
+<Base {...pageMeta} jsonLd={[webAppJsonLd, faqJsonLd, breadcrumbJsonLd]}>
+  <div id="root"><AppRoot client:load path="/" /></div>
+</Base>

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeAll, beforeEach } from "vitest";
 import { act, render } from "@testing-library/react";
-import { HelmetProvider } from "react-helmet-async";
+import { BrowserRouter } from "react-router-dom";
 import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
 import App from "@/App";
 
@@ -52,11 +52,11 @@ const setPath = (path: string) => {
 
 const renderApp = () =>
   render(
-    <HelmetProvider>
+    <BrowserRouter>
       <LanguageProvider>
         <App />
       </LanguageProvider>
-    </HelmetProvider>,
+    </BrowserRouter>,
   );
 
 const assertNotBlank = (container: HTMLElement) => {

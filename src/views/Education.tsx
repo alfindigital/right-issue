@@ -1,20 +1,19 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from '@/components/Head';
 import { ArrowLeft, Calculator } from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { SITE_URL, absUrl, OG_IMAGE } from '@/lib/siteUrl';
 
-const EducationSection = lazy(() => import('@/components/RightIssueCalculator/EducationSection'));
+import EducationSection from '@/components/RightIssueCalculator/EducationSection';
 
 const CANONICAL = absUrl('/edukasi');
 
-const TITLE = 'Edukasi Right Issue & HMETD Saham IDX — Panduan Lengkap';
-const DESCRIPTION =
+export const TITLE = 'Edukasi Right Issue & HMETD Saham IDX — Panduan Lengkap';
+export const DESCRIPTION =
   'Panduan lengkap right issue (HMETD) saham IDX: mekanisme, jadwal cum/ex-date, rumus TERP, dilusi, warrant, dan glosarium istilah pasar modal.';
 
-const faqJsonLd = {
+export const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
@@ -53,7 +52,7 @@ const faqJsonLd = {
   ],
 };
 
-const breadcrumbJsonLd = {
+export const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -62,7 +61,7 @@ const breadcrumbJsonLd = {
   ],
 };
 
-const articleJsonLd = {
+export const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: TITLE,
@@ -72,14 +71,6 @@ const articleJsonLd = {
   author: { '@type': 'Organization', name: 'lotmetrik' },
   publisher: { '@type': 'Organization', name: 'lotmetrik' },
 };
-
-const EducationSkeleton = () => (
-  <div className="space-y-3">
-    <Skeleton className="h-24 w-full rounded-2xl" />
-    <Skeleton className="h-40 w-full rounded-2xl" />
-    <Skeleton className="h-40 w-full rounded-2xl" />
-  </div>
-);
 
 const Education: React.FC = () => {
   const { language } = useLanguage();
@@ -91,24 +82,11 @@ const Education: React.FC = () => {
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={CANONICAL} />
-        <link rel="alternate" hrefLang="id" href={CANONICAL} />
-        <link rel="alternate" hrefLang="x-default" href={CANONICAL} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:url" content={CANONICAL} />
-        <meta property="og:type" content="article" />
-        <meta property="og:locale" content="id_ID" />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Edukasi Right Issue & HMETD Saham IDX" />
-        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />
-        <meta name="twitter:image" content={OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </Helmet>
 
       <div className="min-h-dvh bg-background">
@@ -134,9 +112,7 @@ const Education: React.FC = () => {
             </p>
           </header>
 
-          <Suspense fallback={<EducationSkeleton />}>
-            <EducationSection />
-          </Suspense>
+          <EducationSection />
 
           <div className="mt-6">
             <Link

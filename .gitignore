@@ -45,3 +45,7 @@ supabase/.env
 .gemini/
 .lovable/
 .cursor/
+
+# Astro / Cloudflare
+.astro/
+.wrangler/

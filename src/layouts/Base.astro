@@ -1,0 +1,120 @@
+---
+import '../index.css';
+import { SITE_URL } from '../lib/siteUrl';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: string;
+  ogImage?: string;
+  noindex?: string;
+  jsonLd?: object[];
+}
+const {
+  title, description, path, ogTitle = title, ogDescription = description,
+  ogType = 'website', ogImage = `${SITE_URL}/og-home.png`, noindex, jsonLd = [],
+} = Astro.props;
+const url = path === '/404' ? undefined : `${SITE_URL}${path === '/' ? '/' : path}`;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Lotmetrik" />
+    {url && <link rel="canonical" href={url} />}
+    {noindex && <meta name="robots" content={noindex} />}
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Theme & language init (default: light + id) — runs before React to prevent FOUC -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) { t = 'light'; localStorage.setItem('theme', 'light'); }
+          var root = document.documentElement;
+          if (t === 'dark') root.classList.add('dark');
+          else root.classList.remove('dark');
+          var l = localStorage.getItem('language');
+          if (!l) { l = 'id'; localStorage.setItem('language', 'id'); }
+          root.setAttribute('lang', l);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" /></noscript>
+
+    <meta name="theme-color" content="#0B64F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B60E9" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0B64F3" />
+    <meta name="msapplication-TileColor" content="#0B64F3" />
+    <meta name="msapplication-navbutton-color" content="#0B64F3" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Lotmetrik" />
+
+    <!-- Plausible analytics (privacy-friendly) -->
+    <script is:inline defer data-domain="lotmetrik.my.id" src="https://plausible.io/js/script.js"></script>
+    <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+
+    <!-- Microsoft Clarity -->
+    <script is:inline type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "xuazttrkws");
+    </script>
+
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Lotmetrik" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lotmetrik" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    <style is:inline>
+      html { background-color: #f0f7ff; color-scheme: light; }
+      body { margin: 0; min-height: 100dvh; background-color: #f0f7ff; }
+      #root { min-height: 100dvh; }
+      @media (prefers-color-scheme: dark) {
+        html { background-color: #0b111f; color-scheme: dark; }
+        body { background-color: #0b111f; }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 2rem; text-align: center; font-family: system-ui, sans-serif;">
+        <h1>JavaScript Diperlukan</h1>
+        <p>Aplikasi ini memerlukan JavaScript untuk berfungsi. Silakan aktifkan JavaScript di browser Anda.</p>
+      </div>
+    </noscript>
+    <slot />
+  </body>
+</html>

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from '@/components/Head';
 import MiniCalculator from '@/components/EmbedCalculator/MiniCalculator';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -63,23 +63,23 @@ const Embed: React.FC = () => {
           name="description"
           content="Widget mini kalkulator Right Issue saham IDX yang bisa di-embed di blog atau situs lain via iframe. Mendukung tema light/dark dan bahasa ID/EN."
         />
-        <link rel="canonical" href="https://rightissue.alfindigital.com/embed" />
+        <link rel="canonical" href="https://ri.lotmetrik.my.id/embed" />
         <meta name="robots" content="noindex,follow" />
         <meta property="og:title" content="Embed Widget Kalkulator Right Issue IDX" />
         <meta
           property="og:description"
           content="Widget mini kalkulator Right Issue saham IDX yang bisa di-embed via iframe."
         />
-        <meta property="og:url" content="https://rightissue.alfindigital.com/embed" />
+        <meta property="og:url" content="https://ri.lotmetrik.my.id/embed" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://rightissue.alfindigital.com/og-embed.png" />
+        <meta property="og:image" content="https://ri.lotmetrik.my.id/og-embed.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Embed Widget Kalkulator Right Issue IDX" />
         <meta
           name="twitter:description"
           content="Widget mini kalkulator Right Issue saham IDX yang bisa di-embed via iframe."
         />
-        <meta name="twitter:image" content="https://rightissue.alfindigital.com/og-embed.png" />
+        <meta name="twitter:image" content="https://ri.lotmetrik.my.id/og-embed.png" />
       </Helmet>
       <main className="min-h-screen flex items-center justify-center p-2">
         <MiniCalculator />

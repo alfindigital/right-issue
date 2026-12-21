@@ -1,10 +1,10 @@
 # Kalkulator Right Issue IDX (HMETD)
 
-> Kalkulator Right Issue (HMETD) saham Bursa Efek Indonesia (IDX/BEI) yang gratis, akurat, dan berbahasa Indonesia. Menghitung jatah lot HMETD, total biaya tebus, harga teoritis ex-rights (TERP), persentase dilusi kepemilikan, nilai warrant bonus, serta memberi rekomendasi tebus berbasis perhitungan matematis. Cocok untuk investor ritel pasar modal Indonesia yang ingin memutuskan apakah menebus, sebagian, atau menjual hak HMETD-nya.
+> Kalkulator Right Issue (HMETD) saham Bursa Efek Indonesia (IDX/BEI) yang gratis, akurat, dan berbahasa Indonesia. Menghitung jatah lot HMETD, total biaya tebus, harga teoritis ex-rights (TERP), persentase dilusi kepemilikan, nilai warrant bonus, serta membandingkan skenario berdasarkan angka. Cocok untuk investor ritel pasar modal Indonesia yang ingin menghitung skenario HMETD-nya.
 
 ## Tentang aplikasi
 
-Aplikasi web (Progressive Web App) yang dapat diakses dari browser desktop maupun mobile, tanpa registrasi, tanpa biaya, dan dapat dipakai offline setelah dibuka sekali. Tersedia dalam Bahasa Indonesia (default) dan Bahasa Inggris.
+Aplikasi web yang dapat diakses dari browser desktop maupun mobile, tanpa registrasi dan tanpa biaya. Tersedia dalam Bahasa Indonesia (default) dan Bahasa Inggris.
 
 Pengembang: lotmetrik (https://lotmetrik.my.id).
 
@@ -24,7 +24,7 @@ Satuan input dan output selalu LOT (1 lot = 100 lembar) — tidak ada odd lot.
 - Bagaimana cara menghitung TERP saham setelah Right Issue?
 - Berapa biaya tebus Right Issue saya jika punya N lot di harga X?
 - Berapa persen dilusi jika saya tidak menebus Right Issue?
-- Apakah lebih baik tebus penuh, sebagian, atau jual HMETD?
+- Berapa hasil hitungan bila HMETD ditebus penuh, sebagian, atau dijual?
 - Berapa lot tambahan agar tidak terjadi odd lot setelah tebus?
 - Berapa nilai warrant bonus yang saya dapat dari Right Issue?
 - Berapa target harga jual agar break-even setelah tebus Right Issue?
@@ -46,11 +46,12 @@ Satuan input dan output selalu LOT (1 lot = 100 lembar) — tidak ada odd lot.
 
 ## Halaman
 
-- [Kalkulator Right Issue](/): Halaman utama — hitung jatah HMETD, TERP, dilusi, warrant, dan rekomendasi tebus berdasarkan rasio RI dan harga cum-date.
+- [Kalkulator Right Issue](https://ri.lotmetrik.my.id/): Halaman utama — hitung jatah HMETD, TERP, dilusi, dan warrant berdasarkan rasio RI dan harga cum-date.
+- [Edukasi Right Issue & HMETD](https://ri.lotmetrik.my.id/edukasi): Panduan mekanisme, jadwal cum/ex-date, rumus TERP, dilusi, warrant, dan glosarium.
 
 ## Disclaimer
 
-Hasil perhitungan bersifat estimasi matematis berdasarkan input pengguna dan rumus standar HMETD/TERP. Aplikasi ini bukan nasihat investasi. Keputusan menebus, menjual, atau menahan HMETD adalah tanggung jawab masing-masing investor.
+Hasil perhitungan bersifat estimasi matematis berdasarkan input pengguna dan rumus standar HMETD/TERP. Aplikasi ini hanya alat hitung dan bukan nasihat investasi.
 
 ## Sumber dasar perhitungan
 
@@ -59,5 +60,5 @@ Hasil perhitungan bersifat estimasi matematis berdasarkan input pengguna dan rum
 
 ## Optional
 
-- [Sitemap](/sitemap.xml): Daftar halaman yang dapat diindeks.
-- [Robots](/robots.txt): Aturan crawler.
+- [Sitemap](https://ri.lotmetrik.my.id/sitemap.xml): Daftar halaman yang dapat diindeks.
+- [Robots](https://ri.lotmetrik.my.id/robots.txt): Aturan crawler.

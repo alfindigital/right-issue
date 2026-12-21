@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 
 export const useOnlineStatus = () => {
-  const [isOnline, setIsOnline] = useState(
-    typeof navigator !== 'undefined' ? navigator.onLine : true
-  );
+  // Selalu mulai true: HTML server (Node) tidak punya navigator.onLine, dan nilai awal
+  // klien harus sama saat hidrasi. Status sebenarnya dibaca di effect.
+  const [isOnline, setIsOnline] = useState(true);
 
   useEffect(() => {
+    setIsOnline(navigator.onLine);
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
 

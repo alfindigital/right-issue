@@ -25,17 +25,29 @@ Butuh [Bun](https://bun.sh) (skrip `predev` dan `prebuild` memakai `bunx tsx`). 
 ```sh
 git clone https://github.com/alfindigital/right-issue.git
 cd right-issue
-bun install
-bun run dev        # buka http://localhost:8080
-bunx vitest run    # jalankan tes
-bun run build      # hasil di dist/
+npm install
+npm run dev        # buka http://localhost:4321
+npm test           # jalankan tes (vitest)
+npm run build      # hasil di dist/, lalu scripts/check-build.mjs memeriksa HTML mentah
 ```
 
-Tumpukan teknologi: Vite, React 18, TypeScript, Tailwind CSS + shadcn/ui, Recharts, vite-plugin-pwa, Vitest.
+Tumpukan teknologi: Astro 7 (output statis) + React 18 island, TypeScript, Tailwind CSS + shadcn/ui, Recharts, Vitest.
+
+## Deploy (Cloudflare Pages)
+
+Project Pages: `ri-lotmetrik` (domain `ri.lotmetrik.my.id`).
+
+```sh
+npm test && npm run build && npx wrangler pages deploy dist --project-name ri-lotmetrik --branch main
+```
+
+- `/`, `/edukasi`, `/embed` dirender statis (teks terbaca di HTML mentah); kalkulator tetap interaktif (React island).
+- `/admin` dan `/ri/:ticker` hanya klien dan `noindex` (tidak ada data per ticker). `public/_redirects` mengarahkan `/ri/*` ke `/ri`.
+- PWA offline dimatikan. `public/sw.js` adalah service worker pembunuh yang membersihkan worker/cache versi lama di browser pengguna. Manifest tetap ada.
 
 ## Catatan privasi / Privacy
 
-Perhitungan berjalan di browser. Situs live memakai skrip statistik pengunjung Plausible dan Microsoft Clarity (lihat `index.html`), dan hosting Lovable menambahkan skrip statistiknya sendiri.
+Perhitungan berjalan di browser. Situs live memakai skrip statistik pengunjung Plausible dan Microsoft Clarity (lihat `src/layouts/Base.astro`).
 
 ## Catatan / Disclaimer
 

@@ -1,3 +1,7 @@
+import { hydration } from "@/lib/hydration";
+
+// Di tes tidak ada hidrasi server; pembacaan localStorage berlaku normal.
+hydration.pending = false;
 import "@testing-library/jest-dom";
 
 Object.defineProperty(window, "matchMedia", {

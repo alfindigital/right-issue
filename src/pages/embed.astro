@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import AppRoot from '../components/AppRoot';
+---
+<Base
+  title="Embed Widget Kalkulator Right Issue IDX"
+  description="Widget mini kalkulator Right Issue saham IDX yang bisa di-embed di blog atau situs lain via iframe. Mendukung tema light/dark dan bahasa ID/EN."
+  ogDescription="Widget mini kalkulator Right Issue saham IDX yang bisa di-embed via iframe."
+  ogImage="https://ri.lotmetrik.my.id/og-embed.png"
+  path="/embed"
+  noindex="noindex,follow"
+>
+  <div id="root"><AppRoot client:load path="/embed" /></div>
+</Base>

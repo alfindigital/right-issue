@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from '@/components/Head';
 import { ArrowLeft, Calculator, TrendingUp, Info, Clock, Database } from 'lucide-react';
 import { useActiveRights, type ActiveRight } from '@/hooks/useActiveRights';
 import { useLanguage } from '@/contexts/LanguageContext';

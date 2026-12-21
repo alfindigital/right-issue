@@ -1,4 +1,5 @@
 import { toast } from 'sonner';
+import { hydration } from '@/lib/hydration';
 
 /**
  * Safe, versioned localStorage helpers.
@@ -25,6 +26,8 @@ function isQuotaError(err: unknown): boolean {
 }
 
 export function readVersioned<T>(key: string, expectedVersion: number): T | null {
+  // Selama hidrasi, HTML klien harus sama dengan HTML server (tanpa localStorage).
+  if (hydration.pending) return null;
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return null;
@@ -74,6 +77,7 @@ export function removeKey(key: string): void {
 
 /** Read any raw key for export. Returns the raw string or null. */
 export function readRaw(key: string): string | null {
+  if (hydration.pending) return null;
   try { return localStorage.getItem(key); } catch { return null; }
 }
 

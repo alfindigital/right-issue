@@ -1,0 +1,42 @@
+// Pemeriksaan pasca-build: HTML mentah (tanpa JavaScript) harus memuat konten dan tag SEO untuk bot.
+import fs from 'node:fs';
+
+const ORIGIN = 'https://ri.lotmetrik.my.id';
+const read = (f) => fs.readFileSync(new URL(`../dist/${f}`, import.meta.url), 'utf8');
+const exists = (f) => fs.existsSync(new URL(`../dist/${f}`, import.meta.url));
+const words = (h) =>
+  h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
+    .split(/\s+/).filter(Boolean).length;
+const fails = [];
+const must = (ok, msg) => { if (!ok) fails.push(msg); };
+
+const seo = (file, path, minWords, { noindex = false } = {}) => {
+  const h = read(file);
+  must(/<title>[^<]{10,}<\/title>/.test(h), `${file}: <title>`);
+  must(/<meta name="description" content="[^"]{40,}"/.test(h), `${file}: meta description`);
+  must(h.includes(`<link rel="canonical" href="${ORIGIN}${path}"`), `${file}: canonical ${path}`);
+  must(h.includes('property="og:title"') && h.includes(`property="og:url" content="${ORIGIN}${path}"`), `${file}: og:*`);
+  must(h.includes('name="twitter:card"'), `${file}: twitter:card`);
+  must(noindex === /<meta name="robots" content="noindex/.test(h), `${file}: robots noindex harus ${noindex}`);
+  must(!h.includes('rightissue.alfindigital.com'), `${file}: masih ada URL lama`);
+  must(words(h) >= minWords, `${file}: kurang dari ${minWords} kata (${words(h)})`);
+  return h;
+};
+
+const home = seo('index.html', '/', 100);
+must(home.includes('"@type":"WebApplication"') && home.includes('"@type":"FAQPage"'), 'index.html: JSON-LD WebApplication/FAQPage');
+must(/<h1[\s>]/.test(home) || home.includes('Right Issue'), 'index.html: judul tidak ada');
+
+const edu = seo('edukasi.html', '/edukasi', 300);
+must(edu.includes('"@type":"FAQPage"'), 'edukasi.html: JSON-LD FAQPage');
+must(/<h1[\s>]/.test(edu), 'edukasi.html: h1');
+
+seo('embed.html', '/embed', 20, { noindex: true });
+
+for (const f of ['admin.html', 'ri.html', '404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'sw.js', '_redirects', 'manifest.webmanifest']) {
+  must(exists(f), `${f} tidak ada`);
+}
+must(read('sitemap.xml').includes(`${ORIGIN}/edukasi`) && !read('sitemap.xml').includes('alfindigital'), 'sitemap.xml');
+
+if (fails.length) { console.error('CHECK-BUILD GAGAL:\n- ' + fails.join('\n- ')); process.exit(1); }
+console.log(`check-build OK (kata mentah: / ${words(home)}, /edukasi ${words(edu)}, /embed ${words(read('embed.html'))})`);

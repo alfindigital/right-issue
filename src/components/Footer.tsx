@@ -49,7 +49,7 @@ export default function Footer() {
 
   return (
     <footer className="afd-foot" role="contentinfo">
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .afd-foot {
           position: relative; overflow: hidden;
           font-family: inherit;
@@ -176,7 +176,7 @@ export default function Footer() {
           .afd-social__badge { width: 15px; height: 15px; }
           .afd-social__badge svg { width: 8px; height: 8px; }
         }
-      `}</style>
+      ` }} />
 
       <div className="afd-glow" ref={glowRef} aria-hidden="true" />
       <span className="afd-cr">

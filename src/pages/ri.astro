@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import AppRoot from '../components/AppRoot';
+---
+<!-- Dilayani untuk semua /ri/:ticker lewat public/_redirects. Hanya klien: tidak ada data per ticker. -->
+<Base title="Kalkulator Right Issue Saham IDX — Lotmetrik" description="Kalkulator TERP dan dilusi Right Issue (HMETD) saham BEI." path="/ri" noindex="noindex,nofollow">
+  <div id="root"><AppRoot client:only="react" path="/ri/x" /></div>
+</Base>

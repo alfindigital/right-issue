@@ -3,7 +3,7 @@ import { BookOpen, ChevronDown, ChevronRight, ArrowRight, Search, HelpCircle, Gr
 import { useLanguage } from '@/contexts/LanguageContext';
 
 // ─── Glossary Data ───────────────────────────────────────────────────
-const glossaryItems = [
+export const glossaryItems = [
   {
     term: 'Right Issue (RI)',
     id_def: 'Penawaran Umum Terbatas (PUT) — aksi korporasi di mana emiten menerbitkan saham baru dan memberikan hak beli kepada pemegang saham lama sesuai rasio tertentu.',
@@ -80,7 +80,7 @@ const categories = [
 ];
 
 // ─── Step-by-Step Data ───────────────────────────────────────────────
-const stepsData: { step: number; icon: LucideIcon; id_title: string; en_title: string; id_desc: string; en_desc: string }[] = [
+export const stepsData: { step: number; icon: LucideIcon; id_title: string; en_title: string; id_desc: string; en_desc: string }[] = [
   {
     step: 1,
     icon: Megaphone,
@@ -132,7 +132,7 @@ const stepsData: { step: number; icon: LucideIcon; id_title: string; en_title: s
 ];
 
 // ─── FAQ Data ────────────────────────────────────────────────────────
-const faqData = [
+export const faqData = [
   {
     id_q: 'Apakah harus ikut Right Issue?',
     en_q: 'Is it mandatory to participate in a Right Issue?',

@@ -1,8 +1,8 @@
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from '@/components/Head';
 import RightIssueCalculator from '@/components/RightIssueCalculator';
 import { SITE_URL, OG_IMAGE } from '@/lib/siteUrl';
 
-const webAppJsonLd = {
+export const webAppJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'Kalkulator Right Issue IDX',
@@ -11,12 +11,12 @@ const webAppJsonLd = {
   operatingSystem: 'Any',
   inLanguage: ['id', 'en'],
   description:
-    'Kalkulator Right Issue (HMETD) saham IDX: hitung jatah lot, biaya tebus, TERP, dilusi, warrant, dan rekomendasi tebus.',
+    'Kalkulator Right Issue (HMETD) saham IDX: hitung jatah lot, biaya tebus, TERP, dilusi, dan warrant.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
   publisher: { '@type': 'Organization', name: 'lotmetrik' },
 };
 
-const faqJsonLd = {
+export const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
@@ -55,7 +55,7 @@ const faqJsonLd = {
   ],
 };
 
-const breadcrumbJsonLd = {
+export const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -74,42 +74,29 @@ const breadcrumbJsonLd = {
   ],
 };
 
+export const pageMeta = {
+  path: '/',
+  title: 'Rumus Right Issue & Kalkulator TERP Saham IDX | Lotmetrik',
+  description:
+    'Hitung rumus right issue otomatis: jatah HMETD, TERP, dilusi & warrant saham IDX. Kalkulator gratis berbahasa Indonesia untuk investor pasar modal.',
+  ogTitle: 'Rumus Right Issue & Kalkulator TERP Saham IDX',
+  ogDescription: 'Hitung rumus right issue otomatis: jatah HMETD, TERP, dilusi & warrant. Gratis, berbahasa Indonesia.',
+  ogImage: OG_IMAGE,
+  ogImageAlt: 'Kalkulator Right Issue Saham IDX',
+};
+
 const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Rumus Right Issue & Kalkulator TERP Saham IDX | Lotmetrik</title>
-        <meta
-          name="description"
-          content="Hitung rumus right issue otomatis: jatah HMETD, TERP, dilusi & warrant saham IDX. Kalkulator gratis berbahasa Indonesia untuk investor pasar modal."
-        />
+        <title>{pageMeta.title}</title>
+        <meta name="description" content={pageMeta.description} />
         <link rel="canonical" href={`${SITE_URL}/`} />
-        <link rel="alternate" hrefLang="id" href={`${SITE_URL}/`} />
-        <link rel="alternate" hrefLang="en" href={`${SITE_URL}/`} />
-        <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />
-        <meta property="og:title" content="Rumus Right Issue & Kalkulator TERP Saham IDX" />
-        <meta
-          property="og:description"
-          content="Hitung rumus right issue otomatis: jatah HMETD, TERP, dilusi & warrant. Gratis, berbahasa Indonesia."
-        />
+        <meta property="og:title" content={pageMeta.ogTitle} />
+        <meta property="og:description" content={pageMeta.ogDescription} />
         <meta property="og:url" content={`${SITE_URL}/`} />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="id_ID" />
-        <meta property="og:locale:alternate" content="en_US" />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Kalkulator Right Issue Saham IDX" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Rumus Right Issue & Kalkulator TERP Saham IDX" />
-        <meta
-          name="twitter:description"
-          content="Hitung rumus right issue otomatis: jatah HMETD, TERP, dilusi & warrant. Gratis."
-        />
-        <meta name="twitter:image" content={OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(webAppJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
+        <meta name="twitter:title" content={pageMeta.ogTitle} />
+        <meta name="twitter:description" content={pageMeta.ogDescription} />
       </Helmet>
       <RightIssueCalculator />
     </>
