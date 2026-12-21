@@ -14,7 +14,8 @@ export default function TelegramJoinPopup() {
     try {
       if (localStorage.getItem(STORAGE_KEY)) return;
     } catch { /* noop */ }
-    const t = setTimeout(() => setOpen(true), 1200);
+    // Muncul setelah pengunjung sempat memakai kalkulator (sebelumnya 1,2 dtk; jadi elemen LCP dan memotong pengguna baru).
+    const t = setTimeout(() => setOpen(true), 15000);
     return () => clearTimeout(t);
   }, []);
 
