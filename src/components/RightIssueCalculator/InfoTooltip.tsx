@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { Info } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useLanguage } from '@/contexts/LanguageContext';
+
+const InfoDrawer = lazy(() => import('./InfoDrawer'));
 
 interface InfoTooltipProps {
   text: string;
@@ -26,24 +27,20 @@ TriggerIcon.displayName = 'TriggerIcon';
 const InfoTooltip = React.forwardRef<HTMLSpanElement, InfoTooltipProps>(({ text, title }, ref) => {
   const isMobile = useIsMobile();
   const { language } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const [requested, setRequested] = useState(false);
 
   if (isMobile) {
     const drawerTitle = title ?? (language === 'id' ? 'Info' : 'Information');
     return (
-      <Drawer>
-        <DrawerTrigger asChild>
-          <TriggerIcon ref={ref} role="button" aria-label={drawerTitle} />
-        </DrawerTrigger>
-        <DrawerContent>
-          <DrawerHeader className="text-left">
-            <DrawerTitle className="text-base">{drawerTitle}</DrawerTitle>
-            <DrawerDescription className="text-sm leading-relaxed text-foreground pt-2">
-              {text}
-            </DrawerDescription>
-          </DrawerHeader>
-          <div className="h-6" />
-        </DrawerContent>
-      </Drawer>
+      <>
+        <TriggerIcon ref={ref} role="button" aria-label={drawerTitle} onClick={() => { setRequested(true); setOpen(true); }} />
+        {requested && (
+          <Suspense fallback={null}>
+            <InfoDrawer open={open} onOpenChange={setOpen} title={drawerTitle} text={text} />
+          </Suspense>
+        )}
+      </>
     );
   }
 

@@ -44,6 +44,8 @@ const CurrencyInput = React.forwardRef<HTMLDivElement, CurrencyInputProps>(({
 }, ref) => {
   const isMobile = useIsMobile();
   const [numpadOpen, setNumpadOpen] = useState(false);
+  // Numpad (vaul) hanya dimuat setelah pertama kali dibuka, bukan saat halaman dimuat.
+  const [numpadMounted, setNumpadMounted] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   // Register with auto-advance registry.
@@ -73,6 +75,7 @@ const CurrencyInput = React.forwardRef<HTMLDivElement, CurrencyInputProps>(({
   const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
     if (numpadEnabled) {
       e.target.blur();
+      setNumpadMounted(true);
       setNumpadOpen(true);
     }
   };
@@ -126,7 +129,7 @@ const CurrencyInput = React.forwardRef<HTMLDivElement, CurrencyInputProps>(({
           ariaLabel={`${label} stepper`}
         />
       )}
-      {numpadEnabled && (
+      {numpadEnabled && (numpadMounted || numpadOpen) && (
         <Suspense fallback={null}>
           <MobileNumpad
             open={numpadOpen}

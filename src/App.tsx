@@ -3,15 +3,16 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { Component, type ErrorInfo, type ReactNode } from "react";
+import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from "react";
 import { useEffect } from "react";
 import { trackPageView } from "@/lib/analytics";
 import Index from "./views/Index";
-import Embed from "./views/Embed";
-import RiTicker from "./views/RiTicker";
-import NotFound from "./views/NotFound";
-import Admin from "./views/Admin";
-import Education from "./views/Education";
+// Halaman selain "/" dipecah per rute supaya beranda tidak mengunduhnya.
+const Embed = lazy(() => import("./views/Embed"));
+const RiTicker = lazy(() => import("./views/RiTicker"));
+const NotFound = lazy(() => import("./views/NotFound"));
+const Admin = lazy(() => import("./views/Admin"));
+const Education = lazy(() => import("./views/Education"));
 import { OfflineIndicator } from "./components/OfflineIndicator";
 import { PWAUpdatePrompt } from "./components/PWAUpdatePrompt";
 import { InstallAppPrompt } from "./components/InstallAppButton";
@@ -81,6 +82,7 @@ const RoutedApp = () => {
   }, [location.pathname]);
   return (
     <ErrorBoundary key={location.pathname}>
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/embed" element={<Embed />} />
@@ -90,6 +92,7 @@ const RoutedApp = () => {
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
       <Footer />
       {location.pathname !== "/embed" && <InstallAppPrompt />}
       {location.pathname !== "/embed" && <TelegramJoinPopup />}

@@ -122,26 +122,32 @@ const RightIssueCalculator: React.FC = () => {
     });
   }, []);
 
-  // Preload heavy chunks during idle time so tab switches feel instant
+  // Preload heavy chunks after the first user interaction (not during initial load) so the
+  // first paint/interactive path stays small, while tab switches still feel instant.
   useEffect(() => {
     const idle = (cb: () => void) => {
       const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
       if (typeof w.requestIdleCallback === 'function') w.requestIdleCallback(cb);
       else setTimeout(cb, 1200);
     };
-    // Stagger preloads across idle slots so we don't block first paint
-    idle(() => {
-      importBudget();
-      importEducation();
-    });
-    idle(() => {
-      importDilution();
-      importScenario();
-    });
-    idle(() => {
-      importAdvanced();
-      importWhatIf();
-    });
+    const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const;
+    const run = () => {
+      events.forEach((e) => window.removeEventListener(e, run));
+      idle(() => {
+        importBudget();
+        importEducation();
+      });
+      idle(() => {
+        importDilution();
+        importScenario();
+      });
+      idle(() => {
+        importAdvanced();
+        importWhatIf();
+      });
+    };
+    events.forEach((e) => window.addEventListener(e, run, { passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, run));
   }, []);
 
   // Mobile: track whether any input is focused (for sticky Hitung bar)
