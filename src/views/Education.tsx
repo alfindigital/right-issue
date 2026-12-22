@@ -112,7 +112,7 @@ const Education: React.FC = () => {
             </p>
           </header>
 
-          <EducationSection />
+          <EducationSection expanded />
 
           <div className="mt-6">
             <Link

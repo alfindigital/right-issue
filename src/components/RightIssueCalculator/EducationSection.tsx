@@ -422,11 +422,36 @@ const FAQSection: React.FC = () => {
   );
 };
 
+// ─── Semua langkah terbuka (halaman /edukasi) ───────────────────────
+const AllStepsSection: React.FC = () => {
+  const { language } = useLanguage();
+  return (
+    <ol className="space-y-3">
+      {stepsData.map(({ step, icon: StepIcon, id_title, en_title, id_desc, en_desc }) => (
+        <li key={step} className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
+          <div className="flex-shrink-0 p-2 rounded-lg bg-primary/10 text-primary">
+            <StepIcon className="w-5 h-5" />
+          </div>
+          <div className="space-y-1 min-w-0">
+            <h4 className="font-bold text-sm text-foreground">
+              {step}. {language === 'id' ? id_title : en_title}
+            </h4>
+            <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line">
+              {language === 'id' ? id_desc : en_desc}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+};
+
 // ─── Main Education Section ──────────────────────────────────────────
 
 type SubTab = 'glossary' | 'steps' | 'faq';
 
-const EducationSection = React.forwardRef<HTMLDivElement, Record<string, never>>((props, ref) => {
+/** `expanded`: semua bagian tampil berurutan (halaman /edukasi, terbaca bot). Tanpa itu: tab ringkas di kalkulator. */
+const EducationSection: React.FC<{ expanded?: boolean }> = ({ expanded = false }) => {
   const { language } = useLanguage();
   const [subTab, setSubTab] = useState<SubTab>('steps');
 
@@ -473,9 +498,13 @@ const EducationSection = React.forwardRef<HTMLDivElement, Record<string, never>>
           {tabs.map((tab) => (
             <button
               key={tab.key}
-              onClick={() => setSubTab(tab.key)}
+              onClick={() =>
+                expanded
+                  ? document.getElementById(`edukasi-${tab.key}`)?.scrollIntoView({ behavior: 'smooth' })
+                  : setSubTab(tab.key)
+              }
               className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 text-[11px] font-medium rounded-md transition-all ${
-                subTab === tab.key
+                !expanded && subTab === tab.key
                   ? 'bg-background text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
@@ -488,14 +517,25 @@ const EducationSection = React.forwardRef<HTMLDivElement, Record<string, never>>
       </section>
 
       {/* Content */}
-      <section className="card-calculator animate-fade-in">
-        {subTab === 'glossary' && <GlossarySection />}
-        {subTab === 'steps' && <StepByStepSection />}
-        {subTab === 'faq' && <FAQSection />}
-      </section>
+      {expanded ? (
+        tabs.map((tab) => (
+          <section key={tab.key} id={`edukasi-${tab.key}`} className="card-calculator scroll-mt-4">
+            <h3 className="mb-3 text-sm font-bold text-foreground">{tab.label}</h3>
+            {tab.key === 'steps' && <AllStepsSection />}
+            {tab.key === 'glossary' && <GlossarySection />}
+            {tab.key === 'faq' && <FAQSection />}
+          </section>
+        ))
+      ) : (
+        <section className="card-calculator animate-fade-in">
+          {subTab === 'glossary' && <GlossarySection />}
+          {subTab === 'steps' && <StepByStepSection />}
+          {subTab === 'faq' && <FAQSection />}
+        </section>
+      )}
     </div>
   );
-});
+};
 
 EducationSection.displayName = 'EducationSection';
 

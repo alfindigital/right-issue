@@ -5,7 +5,8 @@ const ORIGIN = 'https://ri.lotmetrik.my.id';
 const read = (f) => fs.readFileSync(new URL(`../dist/${f}`, import.meta.url), 'utf8');
 const exists = (f) => fs.existsSync(new URL(`../dist/${f}`, import.meta.url));
 const words = (h) =>
-  h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
+  h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<noscript[\s\S]*?<\/noscript>/g, ' ').replace(/<[^>]+>/g, ' ')
     .split(/\s+/).filter(Boolean).length;
 const fails = [];
 const must = (ok, msg) => { if (!ok) fails.push(msg); };
@@ -27,7 +28,7 @@ const home = seo('index.html', '/', 100);
 must(home.includes('"@type":"WebApplication"') && home.includes('"@type":"FAQPage"'), 'index.html: JSON-LD WebApplication/FAQPage');
 must(/<h1[\s>]/.test(home) || home.includes('Right Issue'), 'index.html: judul tidak ada');
 
-const edu = seo('edukasi.html', '/edukasi', 300);
+const edu = seo('edukasi.html', '/edukasi', 700);
 must(edu.includes('"@type":"FAQPage"'), 'edukasi.html: JSON-LD FAQPage');
 must(/<h1[\s>]/.test(edu), 'edukasi.html: h1');
 

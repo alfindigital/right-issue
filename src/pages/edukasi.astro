@@ -2,20 +2,7 @@
 import Base from '../layouts/Base.astro';
 import AppRoot from '../components/AppRoot';
 import { TITLE, DESCRIPTION, articleJsonLd, faqJsonLd, breadcrumbJsonLd } from '../views/Education';
-import { glossaryItems, stepsData, faqData } from '../components/RightIssueCalculator/EducationSection';
 ---
 <Base title={TITLE} description={DESCRIPTION} path="/edukasi" ogType="article" jsonLd={[articleJsonLd, faqJsonLd, breadcrumbJsonLd]}>
   <div id="root"><AppRoot client:load path="/edukasi" /></div>
-  <!-- Panduan memakai tab (langkah/glosarium/FAQ); hanya tab aktif yang dirender React.
-       Teks lengkap disajikan di sini untuk pembaca tanpa JavaScript dan bot. -->
-  <noscript>
-    <main style="max-width:42rem;margin:0 auto;padding:1rem;font-family:system-ui,sans-serif;line-height:1.5">
-      <h2>Cara kerja Right Issue (HMETD)</h2>
-      <ol>{stepsData.map((s) => <li><strong>{s.id_title}</strong>: {s.id_desc}</li>)}</ol>
-      <h2>Glosarium</h2>
-      <dl>{glossaryItems.map((g) => <><dt><strong>{g.term}</strong></dt><dd>{g.id_def}</dd></>)}</dl>
-      <h2>Pertanyaan umum</h2>
-      {faqData.map((f) => <><h3>{f.id_q}</h3><p>{f.id_a}</p></>)}
-    </main>
-  </noscript>
 </Base>
