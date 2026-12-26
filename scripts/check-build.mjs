@@ -48,5 +48,12 @@ for (const f of ['index.html', 'edukasi.html', 'embed.html', 'admin.html', 'ri.h
 }
 must(css.some((f) => /font-family:\s*["']?Poppins["']?[;}]/.test(read(f))), 'CSS: @font-face Poppins tidak ada');
 
+// Gambar pratinjau tautan: ukurannya harus sama dengan og:image:width/height, dan WhatsApp menolak gambar 600 KB ke atas.
+for (const f of ['og-home.png', 'og-embed.png']) {
+  const png = fs.readFileSync(new URL(`../dist/${f}`, import.meta.url));
+  must(png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630, `${f}: ukuran harus 1200x630`);
+  must(png.length < 600_000, `${f}: ${Math.round(png.length / 1000)} KB, batas WhatsApp 600 KB`);
+}
+
 if (fails.length) { console.error('CHECK-BUILD GAGAL:\n- ' + fails.join('\n- ')); process.exit(1); }
 console.log(`check-build OK (kata mentah: / ${words(home)}, /edukasi ${words(edu)}, /embed ${words(read('embed.html'))})`);
